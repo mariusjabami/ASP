@@ -89,10 +89,20 @@ return atual;
 void asp_treinar(ASP_Rede* rede, float** X, float** y, int amostras, int epocas) {
 printf("Treino: %d épocas com %d amostras\n", epocas, amostras);
 
+int passo = epocas >= 10 ? epocas / 10 : 1;
+int* ordem = malloc(amostras * sizeof(int));
+for(int i = 0; i < amostras; i++) ordem[i] = i;
+
 for (int ep = 0; ep < epocas; ep++) {  
     float erro_total = 0;  
       
-    for (int a = 0; a < amostras; a++) {  
+    for(int i = amostras - 1; i > 0; i--){
+        int j = rand() % (i + 1);
+        int t = ordem[i]; ordem[i] = ordem[j]; ordem[j] = t;
+    }
+    for(int s = 0; s < amostras; s++){
+        int a = ordem[s];
+
         // === FORWARD ===  
         float* ativacoes[rede->camadas];  
         ativacoes[0] = malloc(rede->neuronios[0] * sizeof(float));  
@@ -171,9 +181,10 @@ for (int ep = 0; ep < epocas; ep++) {
         for (c = 0; c < rede->camadas-1; c++) free(z[c]);  
     }  
       
-    if ((ep+1) % (epocas/10) == 0)  
+    if ((ep+1) % passo == 0)  
         printf("Época %d: MSE = %.6f\n", ep+1, erro_total/amostras);  
 }
+free(ordem);
 
 }
 

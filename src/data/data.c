@@ -36,7 +36,7 @@ Dataset carregar_csv(const char* caminho, int tem_cabecalho) {
         }
         
         // Primeira linha: conta colunas
-        if (dados.features == 0) {
+/*        if (dados.features == 0) {
             char* token = strtok(linha, ",");
             while (token) {
                 dados.features++;
@@ -46,7 +46,14 @@ Dataset carregar_csv(const char* caminho, int tem_cabecalho) {
             dados.features--; // última coluna é y
             continue; // volta a ler esta linha como dados
         }
-        
+ */       
+        if(linha[strspn(linha, "\t\r")] == '\0') continue;
+        if(dados.features == 0){
+            for(char *p = linha; *p; p++)
+                if(*p == ',') dados.features++;
+            dados.outputs = 1;
+        }
+
         // Lê dados
         dados.X[dados.samples] = malloc(dados.features * sizeof(float));
         dados.y[dados.samples] = malloc(dados.outputs * sizeof(float));
