@@ -9,7 +9,10 @@ typedef struct {
     int outputs;
 } Dataset;
 
-Dataset carregar_csv(const char* caminho, int tem_cabecalho);
+// n_outputs: número de colunas de target no CSV (vem da arch)
+// O loader lê: primeiras (total_cols - n_outputs) = features
+//              últimas n_outputs = targets
+Dataset carregar_csv(const char* caminho, int tem_cabecalho, int n_outputs);
 void liberar_dataset(Dataset* dados);
 
 #endif
